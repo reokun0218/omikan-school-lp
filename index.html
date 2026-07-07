@@ -6,7 +6,7 @@
 <meta name="description" content="顔出しナシで、寝ている間もAIが動画を作り見込み客を連れてくる自動装置を6ヶ月で組み上げるコホート講座。AIおみかん School。">
 <meta name="theme-color" content="#13151c">
 <meta property="og:title" content="AIおみかん School — 寝ている間も動く、AI動画の自動装置">
-<meta property="og:description" content="顔出しナシ。あなたが眠っている間も、AIが動画を作り、見込み客をLINEに連れてくる。その装置の作り方を6ヶ月で。">
+<meta property="og:description" content="顔出しナシ。あなたが眠っている間も、AIが動画を作り、見込み客をLINEに連れてくる。">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <style>*{box-sizing:border-box}body{margin:0}</style>
@@ -78,7 +78,7 @@
   /* hero */
   .hero{position:relative;padding:72px 0 40px}
   .hero-grid{display:grid;gap:40px}
-  .hero h1{font-size:clamp(1.95rem,4.5vw,2.9rem);font-weight:900;line-height:1.22}
+  .hero h1{font-size:clamp(1.68rem,5.4vw,2.9rem);font-weight:900;line-height:1.22}
   .hero h1 .hl{color:var(--accent)}
   .hero .lede{font-size:clamp(1.02rem,2.2vw,1.22rem);color:var(--text-dim);
     max-width:36ch;margin-top:22px}
@@ -201,8 +201,19 @@
   footer{padding:40px 0 60px;border-top:1px solid var(--hair);color:var(--muted);font-size:.82rem}
   .foot-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;align-items:center}
 
-  @media(min-width:860px){
+  @media(min-width:1000px){
     .hero-grid{grid-template-columns:1.05fr .95fr;align-items:center}
+  }
+  @media(max-width:440px){
+    .brand span{display:none}
+    .nav .btn{padding:.5em .85em;font-size:.8rem}
+    .wrap{padding:0 18px}
+    section{padding:54px 0}
+    .hero{padding:46px 0 26px}
+    .machine{padding:18px 14px 14px}
+    .stage .sub{font-size:.54rem}
+    .price{padding:26px 22px}
+    .step{padding:20px;gap:14px}
   }
   @media (prefers-reduced-motion: reduce){
     .runner{animation:none;left:auto;right:6%}
