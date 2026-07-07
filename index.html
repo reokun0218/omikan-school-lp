@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="顔出しナシで、寝ている間もAIが動画を作り見込み客を連れてくる自動装置を6ヶ月で組み上げるコホート講座。AIおみかん School。">
+<meta name="theme-color" content="#13151c">
+<meta property="og:title" content="AIおみかん School — 寝ている間も動く、AI動画の自動装置">
+<meta property="og:description" content="顔出しナシ。あなたが眠っている間も、AIが動画を作り、見込み客をLINEに連れてくる。その装置の作り方を6ヶ月で。">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<style>*{box-sizing:border-box}body{margin:0}</style>
+<title>AIおみかん School — 寝ている間も動く、AI動画の自動装置</title>
+<style>
+  :root{
+    --ink:#13151c; --panel:#1b1e28; --panel-2:#222634; --line:#2c3040;
+    --paper:#efe7d7; --paper-dim:#b9b2a4; --muted:#8f8a80;
+    --amber:#f5871f; --amber-deep:#c25f13; --amber-soft:rgba(245,135,31,.14);
+    --live:#4bc07d;
+    --bg:var(--ink); --surface:var(--panel); --surface-2:var(--panel-2);
+    --text:var(--paper); --text-dim:var(--paper-dim); --hair:var(--line);
+    --accent:var(--amber); --accent-2:var(--amber-deep); --accent-soft:var(--amber-soft);
+    --shadow:0 24px 60px -30px rgba(0,0,0,.7);
+    --maxw:1080px;
+    --jp:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;
+    --mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,monospace;
+  }
+  @media (prefers-color-scheme: light){
+    :root{
+      --bg:#f4eee2; --surface:#fbf7ee; --surface-2:#fff;
+      --text:#1a1c23; --text-dim:#5f5a4f; --hair:#e2d9c7;
+      --accent-soft:rgba(245,135,31,.13);
+      --shadow:0 22px 50px -28px rgba(60,40,10,.35);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#13151c; --surface:#1b1e28; --surface-2:#222634;
+    --text:#efe7d7; --text-dim:#b9b2a4; --hair:#2c3040;
+    --accent-soft:rgba(245,135,31,.14);
+    --shadow:0 24px 60px -30px rgba(0,0,0,.7);
+  }
+  :root[data-theme="light"]{
+    --bg:#f4eee2; --surface:#fbf7ee; --surface-2:#fff;
+    --text:#1a1c23; --text-dim:#5f5a4f; --hair:#e2d9c7;
+    --accent-soft:rgba(245,135,31,.13);
+    --shadow:0 22px 50px -28px rgba(60,40,10,.35);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:var(--jp);
+    line-height:1.75;-webkit-font-smoothing:antialiased;letter-spacing:.01em;
+    overflow-x:hidden}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  a{color:inherit}
+  h1,h2,h3{text-wrap:balance;letter-spacing:.005em;margin:0;word-break:keep-all;line-break:strict}
+  .eyebrow{font-family:var(--mono);font-size:.74rem;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--accent);display:inline-flex;align-items:center;gap:.55em}
+  .live-dot{width:.5em;height:.5em;border-radius:50%;background:var(--live);
+    box-shadow:0 0 0 0 rgba(75,192,125,.6);animation:pulse 2.4s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(75,192,125,.55)}70%{box-shadow:0 0 0 7px rgba(75,192,125,0)}100%{box-shadow:0 0 0 0 rgba(75,192,125,0)}}
+
+  /* header */
+  header{position:sticky;top:0;z-index:50;backdrop-filter:blur(10px);
+    background:color-mix(in srgb,var(--bg) 82%,transparent);border-bottom:1px solid var(--hair)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .brand{display:flex;align-items:center;gap:.6em;font-weight:800;font-size:1.02rem}
+  .mikan{width:26px;height:26px;flex:0 0 auto}
+  .btn{display:inline-flex;align-items:center;gap:.5em;font-weight:800;
+    font-family:var(--jp);border:none;cursor:pointer;text-decoration:none;
+    background:linear-gradient(180deg,var(--accent),var(--accent-2));color:#fff;
+    padding:.72em 1.25em;border-radius:11px;font-size:.95rem;
+    box-shadow:0 10px 24px -12px var(--accent);transition:transform .15s ease,filter .15s ease}
+  .btn:hover{transform:translateY(-1px);filter:brightness(1.06)}
+  .btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  .btn.ghost{background:transparent;color:var(--text);border:1px solid var(--hair);box-shadow:none}
+  .nav .btn{padding:.55em 1.05em;font-size:.86rem}
+
+  /* hero */
+  .hero{position:relative;padding:72px 0 40px}
+  .hero-grid{display:grid;gap:40px}
+  .hero h1{font-size:clamp(1.95rem,4.5vw,2.9rem);font-weight:900;line-height:1.22}
+  .hero h1 .hl{color:var(--accent)}
+  .hero .lede{font-size:clamp(1.02rem,2.2vw,1.22rem);color:var(--text-dim);
+    max-width:36ch;margin-top:22px}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px;align-items:center}
+  .hero-cta .note{font-family:var(--mono);font-size:.76rem;color:var(--muted)}
+
+  /* the machine (live pipeline) */
+  .machine{background:var(--surface);border:1px solid var(--hair);border-radius:18px;
+    padding:22px 20px 18px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+  .machine::before{content:"";position:absolute;inset:0;
+    background:radial-gradient(120% 80% at 85% -10%,var(--accent-soft),transparent 60%);pointer-events:none}
+  .machine .mhead{display:flex;justify-content:space-between;align-items:center;
+    font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;color:var(--muted);margin-bottom:16px}
+  .machine .mhead .on{color:var(--live);display:inline-flex;align-items:center;gap:.5em}
+  .pipe{display:flex;align-items:stretch;gap:0;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+  .pipe::-webkit-scrollbar{display:none}
+  .stage{flex:1 1 0;min-width:0;text-align:center;position:relative;padding:2px 3px}
+  .stage .dot{width:14px;height:14px;border-radius:50%;margin:8px auto;
+    background:var(--surface-2);border:2px solid var(--hair);position:relative;z-index:2}
+  .stage .lab{font-size:.78rem;font-weight:800;white-space:nowrap}
+  .stage .sub{font-family:var(--mono);font-size:.6rem;color:var(--muted);margin-top:2px;letter-spacing:.04em}
+  .stage::after{content:"";position:absolute;top:15px;left:50%;width:100%;height:2px;
+    background:var(--hair);z-index:1}
+  .stage:last-child::after{display:none}
+  .stage.lit .dot{background:var(--accent);border-color:var(--accent);
+    box-shadow:0 0 0 5px var(--accent-soft)}
+  .stage.lit .lab{color:var(--accent)}
+  .stage.human .lab{color:var(--text)}
+  .machine .foot{margin-top:14px;font-size:.86rem;color:var(--text-dim);
+    display:flex;gap:.5em;align-items:baseline}
+  .machine .foot b{color:var(--text);font-weight:800}
+  .runner{position:absolute;top:14px;width:16px;height:16px;border-radius:50%;
+    background:var(--accent);box-shadow:0 0 14px 3px var(--accent);z-index:3;
+    animation:run 7s linear infinite;opacity:.95}
+  @keyframes run{0%{left:3%}96%{left:95%}100%{left:95%}}
+  .stage.lit .dot{animation:blip 7s linear infinite}
+  @keyframes blip{0%,100%{transform:scale(1)}}
+
+  /* generic section */
+  section{padding:70px 0;border-top:1px solid var(--hair)}
+  .sec-eyebrow{margin-bottom:14px}
+  .sec-title{font-size:clamp(1.5rem,3.4vw,2.15rem);font-weight:900;line-height:1.28;max-width:22ch}
+  .sec-lede{color:var(--text-dim);max-width:60ch;margin-top:14px;font-size:1.02rem}
+
+  .cards{display:grid;gap:18px;margin-top:34px}
+  @media(min-width:720px){.cards.c3{grid-template-columns:repeat(3,1fr)}
+    .cards.c2{grid-template-columns:repeat(2,1fr)}}
+  .card{background:var(--surface);border:1px solid var(--hair);border-radius:15px;padding:26px 24px}
+  .card h3{font-size:1.14rem;font-weight:850;margin-bottom:8px}
+  .card p{color:var(--text-dim);font-size:.96rem;margin:0}
+  .card .k{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;color:var(--accent);
+    text-transform:uppercase;display:block;margin-bottom:12px}
+
+  /* problem list */
+  .prob{display:grid;gap:14px;margin-top:30px}
+  .prob li{list-style:none;display:flex;gap:14px;align-items:flex-start;
+    background:var(--surface);border:1px solid var(--hair);border-radius:12px;padding:18px 20px}
+  .prob .x{color:var(--accent);font-weight:900;font-family:var(--mono);flex:0 0 auto;margin-top:1px}
+  .prob b{font-weight:800}
+  .prob span{color:var(--text-dim)}
+
+  /* proof pillars */
+  .pillar{display:flex;flex-direction:column;gap:6px}
+  .pillar .role{font-family:var(--mono);font-size:.7rem;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--muted)}
+  .pillar h3{font-size:1.2rem;font-weight:900}
+  .pillar .tag{display:inline-block;font-size:.78rem;color:var(--accent);
+    background:var(--accent-soft);border-radius:99px;padding:.2em .8em;font-weight:700;margin-top:6px;width:fit-content}
+
+  /* curriculum stepper */
+  .steps{display:grid;gap:16px;margin-top:32px;counter-reset:s}
+  .step{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:start;
+    background:var(--surface);border:1px solid var(--hair);border-radius:14px;padding:24px}
+  .step .n{counter-increment:s;font-family:var(--mono);font-weight:800;font-size:1.4rem;
+    color:var(--accent);width:2.4rem;height:2.4rem;display:grid;place-items:center;
+    border:1.5px solid var(--accent);border-radius:11px}
+  .step .n::before{content:counter(s,decimal-leading-zero)}
+  .step h3{font-size:1.1rem;font-weight:850;margin-bottom:5px}
+  .step p{color:var(--text-dim);font-size:.95rem;margin:0}
+
+  /* pricing */
+  .prices{display:grid;gap:20px;margin-top:36px}
+  @media(min-width:760px){.prices{grid-template-columns:1fr 1fr}}
+  .price{background:var(--surface);border:1px solid var(--hair);border-radius:18px;
+    padding:30px 28px;display:flex;flex-direction:column;gap:6px;position:relative}
+  .price.feat{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),var(--shadow);
+    background:linear-gradient(180deg,var(--accent-soft),transparent 40%),var(--surface)}
+  .price .plan{font-family:var(--mono);letter-spacing:.14em;text-transform:uppercase;
+    font-size:.76rem;color:var(--muted)}
+  .price .amt{font-size:2.5rem;font-weight:900;font-variant-numeric:tabular-nums;line-height:1.1;margin-top:4px}
+  .price .amt small{font-size:.9rem;font-weight:700;color:var(--text-dim)}
+  .price .desc{color:var(--text-dim);font-size:.95rem;margin:6px 0 14px}
+  .price ul{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:9px}
+  .price li{display:flex;gap:.6em;font-size:.95rem;align-items:flex-start}
+  .price li::before{content:"✓";color:var(--accent);font-weight:900;flex:0 0 auto}
+  .price .badge{position:absolute;top:-12px;right:22px;background:var(--accent);color:#fff;
+    font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;padding:.35em .8em;border-radius:8px;font-weight:800}
+  .price .btn{margin-top:auto}
+  .anchor{font-size:.82rem;color:var(--muted);margin-top:22px;text-align:center;font-family:var(--mono)}
+
+  /* faq */
+  details{border:1px solid var(--hair);border-radius:12px;background:var(--surface);
+    padding:0 22px;margin-top:12px}
+  details summary{cursor:pointer;list-style:none;padding:18px 0;font-weight:800;
+    display:flex;justify-content:space-between;align-items:center;gap:16px}
+  details summary::-webkit-details-marker{display:none}
+  details summary::after{content:"+";color:var(--accent);font-weight:900;font-size:1.3rem;transition:transform .2s}
+  details[open] summary::after{transform:rotate(45deg)}
+  details p{color:var(--text-dim);margin:0 0 20px;font-size:.96rem}
+
+  /* final cta */
+  .final{background:var(--surface-2);border:1px solid var(--hair);border-radius:22px;
+    padding:clamp(34px,6vw,60px);text-align:center;position:relative;overflow:hidden}
+  .final::before{content:"";position:absolute;inset:0;
+    background:radial-gradient(90% 120% at 50% -20%,var(--accent-soft),transparent 55%)}
+  .final h2{font-size:clamp(1.6rem,4vw,2.4rem);font-weight:900;position:relative;line-height:1.3}
+  .final p{color:var(--text-dim);margin:16px auto 28px;max-width:44ch;position:relative}
+  .final .btn{position:relative;font-size:1.05rem;padding:.9em 1.7em}
+
+  footer{padding:40px 0 60px;border-top:1px solid var(--hair);color:var(--muted);font-size:.82rem}
+  .foot-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;align-items:center}
+
+  @media(min-width:860px){
+    .hero-grid{grid-template-columns:1.05fr .95fr;align-items:center}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .runner{animation:none;left:auto;right:6%}
+    .live-dot,.stage.lit .dot{animation:none}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="mk" viewBox="0 0 40 40">
+    <path d="M20 3c1.4 0 2 1.6 1.2 3.1" fill="none" stroke="#3a9a5a" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M20 6c4-3.4 9-2 8.6 1.2C28 10 23 9 20 6Z" fill="#3a9a5a"/>
+    <circle cx="20" cy="23" r="13" fill="#f5871f"/>
+    <circle cx="20" cy="23" r="13" fill="none" stroke="#c25f13" stroke-width="1.2" opacity=".5"/>
+    <circle cx="15.5" cy="22" r="2.1" fill="#3a2410"/><circle cx="24.5" cy="22" r="2.1" fill="#3a2410"/>
+    <path d="M16 28c2.4 2 5.6 2 8 0" fill="none" stroke="#3a2410" stroke-width="2" stroke-linecap="round"/>
+  </symbol>
+</defs></svg>
+
+<header>
+  <div class="wrap nav">
+    <div class="brand"><svg class="mikan"><use href="#mk"/></svg> AIおみかん <span style="color:var(--muted);font-weight:600">School</span></div>
+    <a class="btn" href="https://lin.ee/RusPPAu" target="_blank" rel="noopener">LINEで受け取る</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero" style="border-top:none">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow"><span class="live-dot"></span>稼働中 · 顔出しナシ</span>
+        <h1 style="margin-top:18px">あなたが眠っている間も、<br>AIが動画を作り、<br><span class="hl">見込み客</span>を連れてくる。</h1>
+        <p class="lede">顔出しナシ。毎日AIが動画を投稿し、あなたのLINEに見込み客を届ける——その「集客の装置」を、6ヶ月で自分の手で組み上げる講座です。</p>
+        <div class="hero-cta">
+          <a class="btn" href="https://lin.ee/RusPPAu" target="_blank" rel="noopener">▶ 無料ガイドをLINEで受け取る</a>
+          <span class="note">理論ではなく、今動いている実物の作り方</span>
+        </div>
+      </div>
+
+      <div class="machine" aria-label="AIが自動で回す制作パイプライン（稼働イメージ）">
+        <div class="mhead"><span>OMIKAN&nbsp;PIPELINE</span><span class="on"><span class="live-dot"></span>RUNNING</span></div>
+        <div class="pipe">
+          <div class="runner"></div>
+          <div class="stage lit"><div class="lab">企画</div><div class="dot"></div><div class="sub">TOPIC</div></div>
+          <div class="stage lit"><div class="lab">台本</div><div class="dot"></div><div class="sub">SCRIPT</div></div>
+          <div class="stage lit"><div class="lab">声</div><div class="dot"></div><div class="sub">VOICE</div></div>
+          <div class="stage lit"><div class="lab">図解</div><div class="dot"></div><div class="sub">VISUAL</div></div>
+          <div class="stage lit"><div class="lab">編集</div><div class="dot"></div><div class="sub">RENDER</div></div>
+          <div class="stage lit"><div class="lab">投稿</div><div class="dot"></div><div class="sub">PUBLISH</div></div>
+          <div class="stage human"><div class="lab" style="color:var(--live)">リード</div><div class="dot" style="background:var(--live);border-color:var(--live);box-shadow:0 0 0 5px rgba(75,192,125,.16)"></div><div class="sub">LINE</div></div>
+        </div>
+        <div class="foot"><span>人がやるのは</span><b>「決めること」だけ。</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <span class="eyebrow sec-eyebrow">なぜ、今までのやり方だと続かないのか</span>
+      <h2 class="sec-title">「毎日、自分が手を動かす」前提を、そろそろ卒業しませんか。</h2>
+      <ul class="prob">
+        <li><span class="x">01</span><div><b>あなたが止まれば、全部止まる。</b> <span>体調を崩した日も、旅行の日も、投稿は待ってくれない。作り続ける限り、休めない。</span></div></li>
+        <li><span class="x">02</span><div><b>顔出しは、一度出したら消せない。</b> <span>炎上も、比較も、見られ続ける疲れも、ずっと付いてくる。3年後もその顔で走り続けますか。</span></div></li>
+        <li><span class="x">03</span><div><b>「AIで自動化」は聞くけれど、どこから？</b> <span>ツールは増える一方。結局、何をどう繋げば"装置"になるのかが分からない。</span></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <span class="eyebrow sec-eyebrow">この講座がつくるもの</span>
+      <h2 class="sec-title">動画を「作る」んじゃない。動画を作る<span style="color:var(--accent)">装置</span>を作る。</h2>
+      <p class="sec-lede">企画から投稿、そして再生データを見て改善するところまで——全部AIが回します。一度組めば、あなたが寝ていても稼働し続ける。世の中の「AI動画の作り方」講座とは、ここが決定的に違います。</p>
+      <div class="cards c3">
+        <div class="card"><span class="k">Asset</span><h3>止まらない</h3><p>あなたが手を止めても、装置は動き続ける。作れば作るほど"資産"になる。</p></div>
+        <div class="card"><span class="k">Faceless</span><h3>顔を出さない</h3><p>マスコット型。声も画像もAI。炎上も、比較も、顔出しの一生労働もない。</p></div>
+        <div class="card"><span class="k">Leads</span><h3>売上に変える</h3><p>再生数で終わらせない。LINEに見込み客を集めて、ビジネスに繋げる導線まで。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <span class="eyebrow sec-eyebrow">誰と、つくるか</span>
+      <h2 class="sec-title">「技術の深さ」と「自動化の設計」、両方が揃っている。</h2>
+      <div class="cards c3">
+        <div class="card pillar">
+          <span class="role">Instructor</span>
+          <h3>やす（菊地保公）</h3>
+          <p>エンジニア歴30年、現役で大型案件を動かす技術者。そこからAI活用支援へ踏み出し、<b style="color:var(--text)">ゼロから約1年で「講師」に</b>。「体調を崩して止まった10日間も、自分が作ったAIの自動投稿は動き続けた」——それが原点。</p>
+          <span class="tag">技術 × 寄り添い</span>
+        </div>
+        <div class="card pillar">
+          <span class="role">Architect</span>
+          <h3>reo</h3>
+          <p>AI自動化の設計者。顔出しナシで<b style="color:var(--text)">無人稼働する</b>AI動画チャンネルの"装置"を実際に構築・運用。あなたが組むのと同じ仕組みを、日々回している張本人。</p>
+          <span class="tag">完全自動の設計</span>
+        </div>
+        <div class="card pillar">
+          <span class="role">Live demo</span>
+          <h3>AIおみかん 🍊</h3>
+          <p>この講座で作る装置の"実物"。<b style="color:var(--text)">今この瞬間も無人で</b>動画を作り、投稿し続けている。理論ではなく、動いているものをそのままお見せします。</p>
+          <span class="tag">稼働中のデモ</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <span class="eyebrow sec-eyebrow">6ヶ月・3ステージ</span>
+      <h2 class="sec-title">はじめの1本から、複数チャンネルの自動運用まで。</h2>
+      <div class="steps">
+        <div class="step"><div class="n"></div><div><h3>土台をつくる</h3><p>環境を整え、顔出しナシで「はじめの1本」を完成させる。声も画像もAI。まず"できた"を体験するところから。</p></div></div>
+        <div class="step"><div class="n"></div><div><h3>装置にする（自動化）</h3><p>企画→台本→声→図解→投稿を繋いで無人化。品質チェック、チャンネルの一貫性、1日あたりの安定量産までを組み上げる。</p></div></div>
+        <div class="step"><div class="n"></div><div><h3>広げて、売上に変える</h3><p>複数チャンネルを同時運用。再生データ(PDCA)で伸ばし、LINEで見込み客に変える収益化の設計まで。</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="price">
+    <div class="wrap">
+      <span class="eyebrow sec-eyebrow">2つの入り方</span>
+      <h2 class="sec-title">自分で組むか、一緒に組んでもらうか。</h2>
+      <div class="prices">
+        <div class="price">
+          <span class="plan">School — 自分で組む</span>
+          <div class="amt">¥1,000,000<small> 買い切り</small></div>
+          <div class="desc">教材を見ながら、自分の装置を6ヶ月で組み上げるグループ講座。</div>
+          <ul>
+            <li>全工程の動画教材（土台→自動化→拡張）</li>
+            <li>受講生コミュニティ</li>
+            <li>月2回のグループ相談会</li>
+            <li>人数上限なし</li>
+          </ul>
+          <a class="btn ghost" href="https://lin.ee/RusPPAu" target="_blank" rel="noopener">まずLINEで相談する</a>
+        </div>
+        <div class="price feat">
+          <span class="badge">一緒に構築</span>
+          <span class="plan">Escort — 一緒に組む</span>
+          <div class="amt">¥3,000,000<small> 買い切り</small></div>
+          <div class="desc">reoとやすが、あなたの装置を1対1で一緒に組み上げる。各期3名まで。</div>
+          <ul>
+            <li>Schoolの内容すべて</li>
+            <li>あなた専用に、装置を1on1で構築</li>
+            <li>毎月の個別セッション</li>
+            <li>各期<b>3名限定</b>（薄まらない）</li>
+          </ul>
+          <a class="btn" href="https://lin.ee/RusPPAu" target="_blank" rel="noopener">面談を申し込む</a>
+        </div>
+      </div>
+      <p class="anchor">※ 別途AIツール月額 ¥18,000〜36,000（声・画像・LLM等）。外注に1本まかせ続けるより、一度"装置"を持つ方が資産になります。</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap" style="max-width:760px">
+      <span class="eyebrow sec-eyebrow">よくある質問</span>
+      <h2 class="sec-title">気になるところ。</h2>
+      <details><summary>技術が苦手でも大丈夫ですか？</summary><p>はい。講師のやす自身が「自分にできることは誰でもできる」と思っていたところから始めています。はじめの1本から手を引いて伴走します。</p></details>
+      <details><summary>顔出しは必要ですか？</summary><p>一切不要です。おみかん型（マスコット・声もAI）。顔出しの炎上・比較・疲弊のリスクを最初から避けられます。</p></details>
+      <details><summary>本当に自動で回るんですか？</summary><p>はい。私たちのAIおみかんは、今この瞬間も無人で動画を作り、投稿しています。その動いている実物を、講座内でそのままお見せします。</p></details>
+      <details><summary>どれくらいで回り始めますか？</summary><p>土台のステージで最初の数本を、ステージ2で"装置化"（無人での安定投稿）まで進みます。6ヶ月かけて、拡張・収益化まで。</p></details>
+      <details><summary>SchoolとEscortはどう選べば？</summary><p>自分の手で組みたいならSchool。時間を買って、私たちと一緒に最短で組み上げたいならEscort（各期3名限定）。迷ったらLINEでご相談ください。</p></details>
+    </div>
+  </section>
+
+  <section style="border-top:none">
+    <div class="wrap">
+      <div class="final">
+        <h2>顔を出して一生働くか、<br>装置を組んで、働いてもらうか。</h2>
+        <p>まずはLINEで、装置の作り方ガイドと、実際に動いている事例を受け取ってください。無料です。</p>
+        <a class="btn" href="https://lin.ee/RusPPAu" target="_blank" rel="noopener">▶ LINEで受け取る（無料）</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-row">
+    <div class="brand" style="font-size:.92rem"><svg class="mikan" style="width:20px;height:20px"><use href="#mk"/></svg> AIおみかん School</div>
+    <div>顔出しナシで、寝ている間も動く集客の装置を。</div>
+  </div>
+</footer>
+
+</body>
+</html>
